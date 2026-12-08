@@ -88,48 +88,101 @@
             min-height: 50px;
             width: 100%;
             max-width: 300px;
-            border: 2px solid var(--ink);
-            background: rgba(42, 26, 54, .55);
+            border: 1.5px solid rgba(255, 244, 230, .45);
+            background: rgba(42, 26, 54, .65);
+            backdrop-filter: blur(6px);
             color: var(--ink);
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 700;
             border-radius: 14px;
             padding: 12px 18px;
-            cursor: pointer
+            cursor: pointer;
+            transition: transform .12s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease
+        }
+
+        .btn:hover:not(:disabled) {
+            border-color: var(--ink);
+            background: rgba(58, 36, 74, .82)
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(.98)
         }
 
         .btn.p {
-            background: var(--ink);
-            color: var(--dusk)
+            background: linear-gradient(135deg, #fff4e6, #f7d9b8);
+            color: var(--dusk);
+            border-color: transparent;
+            box-shadow: 0 8px 22px rgba(242, 166, 90, .25)
+        }
+
+        .btn.p:hover:not(:disabled) {
+            background: #fff;
+            box-shadow: 0 10px 26px rgba(242, 166, 90, .38)
         }
 
         .btn:disabled {
-            opacity: .4;
+            opacity: .38;
+            box-shadow: none;
             cursor: not-allowed
         }
 
-        .btn:focus-visible,
-        input:focus-visible {
-            outline: 3px solid #fff;
+        .btn:focus-visible {
+            outline: 2px solid var(--amber);
             outline-offset: 2px
         }
 
         input {
             width: 100%;
             max-width: 300px;
-            min-height: 50px;
+            min-height: 52px;
             font: inherit;
-            font-size: 20px;
+            font-size: 19px;
             text-align: center;
             border-radius: 14px;
-            border: 2px solid var(--ink);
-            background: rgba(42, 26, 54, .55);
+            border: 1.5px solid rgba(255, 244, 230, .35);
+            background: rgba(24, 12, 34, .62);
             color: var(--ink);
-            padding: 10px
+            padding: 10px 14px;
+            transition: border-color .18s ease, box-shadow .18s ease, background .18s ease
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--amber);
+            background: rgba(24, 12, 34, .82);
+            box-shadow: 0 0 0 4px rgba(242, 166, 90, .22)
         }
 
         input::placeholder {
-            color: #fff4e6aa
+            color: #fff4e688
+        }
+
+        .card {
+            width: 100%;
+            max-width: 350px;
+            padding: 28px 22px;
+            border-radius: 22px;
+            background: rgba(28, 15, 38, .72);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 244, 230, .18);
+            box-shadow: 0 20px 50px rgba(12, 6, 18, .5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 24px
+        }
+
+        .card .sub {
+            margin: -4px 0 6px;
+            font-size: 15px;
+            font-style: italic;
+            color: #ffe3c4cc
         }
 
         .g {
@@ -468,10 +521,12 @@
         }
 
         .dlg {
-            background: var(--panel);
+            background: rgba(28, 15, 38, .92);
+            backdrop-filter: blur(10px);
             padding: 20px 20px 24px;
             min-height: 170px;
-            border-top: 3px solid var(--amber);
+            border-top: 2px solid var(--amber);
+            box-shadow: 0 -10px 30px rgba(12, 6, 18, .45);
             cursor: pointer;
             position: relative;
             z-index: 3
@@ -531,7 +586,8 @@
         .ov {
             position: absolute;
             inset: 0;
-            background: #1a0f24ee;
+            background: rgba(20, 11, 28, .88);
+            backdrop-filter: blur(10px);
             z-index: 6;
             display: flex;
             flex-direction: column;
@@ -911,7 +967,8 @@
         function confirmNew() { ask('Mulai ulang game dari awal?', 'Mulai ulang', () => { del(K); nameScr() }, title) }
         function ask(q, ok, yes, no) { const o = document.createElement('div'); o.className = 'ov'; o.innerHTML = `<h2>${q}</h2><button class="btn p" id="y">${ok}</button><button class="btn" id="x">Batal</button>`; app.appendChild(o); o.querySelector('#y').onclick = () => { o.remove(); yes() }; o.querySelector('#x').onclick = () => { o.remove(); no && no() } }
         function nameScr() {
-            app.innerHTML = `<div class="scr"><h2>Masukkan namamu</h2><input id="in" maxlength="16" placeholder="Nama kamu" autocomplete="off"><button class="btn p" id="go" disabled>Mulai</button><button class="btn" id="bk">Kembali</button></div>`;
+            app.innerHTML = `<div class="scr"><div class="card"><h2>Siapa namamu?</h2><p class="sub">Sebelum bel masuk berbunyi...</p><input id="in" maxlength="16" placeholder="Ketik namamu" autocomplete="off"><button class="btn p" id="go" disabled>Mulai Cerita</button><button class="btn" id="bk">Kembali</button></div></div>`;
+            app.firstChild.style.background = 'linear-gradient(rgba(42,26,54,.35),rgba(26,15,36,.88)),url(' + BG.gate + ') center 35%/cover';
             in_ = document.getElementById('in'); const g = document.getElementById('go'); in_.focus();
             in_.oninput = () => g.disabled = !in_.value.trim();
             in_.onkeydown = e => { if (e.key === 'Enter' && !g.disabled) g.click() };
